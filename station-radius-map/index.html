@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>圏内駅マップ</title>
+<meta name="description" content="地図上の場所から半径何km圏内にある駅を表示し、乗り換え回数で絞り込めます。">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside id="panel">
+  <h1>圏内駅マップ</h1>
+
+  <section>
+    <h2>中心の場所</h2>
+    <form id="searchForm" class="row">
+      <input id="search" type="search" placeholder="駅名か住所" aria-label="駅名か住所" autocomplete="off">
+      <button>検索</button>
+    </form>
+    <ul id="results" class="results" hidden></ul>
+    <p class="hint">地図を押すか、赤い印を動かしても変えられます。</p>
+  </section>
+
+  <section>
+    <h2>半径（直線距離）</h2>
+    <div class="row">
+      <input id="radiusRange" type="range" min="0.5" max="30" step="0.5" aria-label="半径">
+      <input id="radius" type="number" min="0.1" max="30" step="0.1" aria-label="半径（km）"><span>km</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>駅のピン</h2>
+    <label class="check"><input id="pins" type="checkbox">駅にピンを立てる</label>
+    <div id="pinOptions">
+      <label class="check"><input type="radio" name="mode" value="all">円の中の駅すべて</label>
+      <label class="check"><input type="radio" name="mode" value="transfer">乗り換え回数で絞る</label>
+      <div id="transferBox">
+        <div class="chips">
+          <label><input type="checkbox" name="count" value="0"><span class="c0">なし</span></label>
+          <label><input type="checkbox" name="count" value="1"><span class="c1">1回</span></label>
+          <label><input type="checkbox" name="count" value="2"><span class="c2">2回</span></label>
+          <label><input type="checkbox" name="count" value="3"><span class="c3">3回以上</span></label>
+        </div>
+      </div>
+      <label class="check"><input id="names" type="checkbox">駅名を地図に出す</label>
+    </div>
+  </section>
+
+  <section>
+    <h2>基準の駅</h2>
+    <form id="baseForm" class="row">
+      <input id="base" list="stationNames" aria-label="基準の駅" autocomplete="off">
+      <button>変更</button>
+    </form>
+    <datalist id="stationNames"></datalist>
+    <p id="baseNote" class="hint"></p>
+    <label class="check"><input type="radio" name="dir" value="to">各駅 → 基準の駅</label>
+    <label class="check"><input type="radio" name="dir" value="from">基準の駅 → 各駅</label>
+  </section>
+
+  <section id="listSection">
+    <h2 id="count" aria-live="polite"></h2>
+    <ul id="list"></ul>
+  </section>
+</aside>
+<main id="map"></main>
+<script src="vendor/leaflet.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
